@@ -144,7 +144,7 @@ export const seatPrices: RoutePrice[] = [
   { id: "ghep-txquangtri", route: "Đà Nẵng ⇄ TX Quảng Trị", price: "400k/khách" },
   { id: "ghep-dongha", route: "Đà Nẵng ⇄ Đông Hà", price: "400k/khách" },
   { id: "ghep-trieuphong", route: "Đà Nẵng ⇄ Triệu Phong", price: "400k/khách" },
-  { id: "ghep-camlo", route: "Đà Nẵng ⇄ Cam Lộ", price: "400k/khách" },
+  { id: "ghep-camlo", route: "Đà Nẵng ⇄ Cam Lộ", price: "450k/khách" },
   { id: "ghep-giolinh", route: "Đà Nẵng ⇄ Gio Linh", price: "450k/khách" },
   { id: "ghep-cuaviet", route: "Đà Nẵng ⇄ Cửa Việt", price: "450k/khách" },
   { id: "ghep-vinhlinh", route: "Đà Nẵng ⇄ Vĩnh Linh (Hồ Xá)", price: "500k/khách" },

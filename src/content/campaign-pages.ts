@@ -123,7 +123,7 @@ export const campaignPages = {
     heroAlt: "Xe ghép Đà Nẵng đi Quảng Trị đón, trả tận nơi",
     answerTitle: "Xe ghép Đà Nẵng - Quảng Trị giá bao nhiêu?",
     answer:
-      "350.000đ một khách đi Hải Lăng; La Vang, TX Quảng Trị, Đông Hà, Triệu Phong, Cam Lộ 400.000đ; Gio Linh, Cửa Việt 450.000đ; Vĩnh Linh 500.000đ; Lao Bảo 600.000đ. Giá áp dụng cả hai chiều. Xe đón, trả tận nơi: đón ở sân bay, khách sạn, nhà riêng tại Đà Nẵng, trả tận nhà ở Quảng Trị. Đi Đông Hà mất khoảng 3-4 tiếng.",
+      "350.000đ một khách đi Hải Lăng; La Vang, TX Quảng Trị, Đông Hà, Triệu Phong 400.000đ; Cam Lộ, Gio Linh, Cửa Việt 450.000đ; Vĩnh Linh 500.000đ; Lao Bảo 600.000đ. Giá áp dụng cả hai chiều. Xe đón, trả tận nơi: đón ở sân bay, khách sạn, nhà riêng tại Đà Nẵng, trả tận nhà ở Quảng Trị. Đi Đông Hà mất khoảng 3-4 tiếng.",
     facts: [
       { label: "Giá xe ghép", value: "350k-600k/khách tùy điểm" },
       { label: "Giờ chạy", value: "Theo giờ bạn hẹn, không cố định" },
@@ -179,7 +179,7 @@ export const campaignPages = {
     heroAlt: "Xe ghép Quảng Trị đi Đà Nẵng đón, trả tận nơi",
     answerTitle: "Xe ghép Quảng Trị đi Đà Nẵng giá bao nhiêu?",
     answer:
-      "Đón ở Hải Lăng là 350.000đ một khách; La Vang, TX Quảng Trị, Đông Hà, Triệu Phong, Cam Lộ 400.000đ; Gio Linh, Cửa Việt 450.000đ; Vĩnh Linh 500.000đ; Lao Bảo, Khe Sanh 600.000đ. Giá giống chiều Đà Nẵng đi Quảng Trị. Xe đón tận nhà ở Quảng Trị, trả tận nơi ở Đà Nẵng. Từ Đông Hà vào Đà Nẵng mất khoảng 3-4 tiếng.",
+      "Đón ở Hải Lăng là 350.000đ một khách; La Vang, TX Quảng Trị, Đông Hà, Triệu Phong 400.000đ; Cam Lộ, Gio Linh, Cửa Việt 450.000đ; Vĩnh Linh 500.000đ; Lao Bảo, Khe Sanh 600.000đ. Giá giống chiều Đà Nẵng đi Quảng Trị. Xe đón tận nhà ở Quảng Trị, trả tận nơi ở Đà Nẵng. Từ Đông Hà vào Đà Nẵng mất khoảng 3-4 tiếng.",
     facts: [
       { label: "Giá xe ghép", value: "350k-600k/khách tùy điểm đón" },
       { label: "Giờ chạy", value: "Theo giờ bạn hẹn, không cố định" },

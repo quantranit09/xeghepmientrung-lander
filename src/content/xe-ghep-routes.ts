@@ -242,7 +242,7 @@ export const xeGhepDestinations: XeGhepDestination[] = [
     id: "camLo",
     slug: "cam-lo",
     name: "Cam Lộ",
-    price: 400,
+    price: 450,
     km: "180",
     seatPriceId: "ghep-camlo",
     intro:
@@ -265,7 +265,7 @@ export const xeGhepDestinations: XeGhepDestination[] = [
       },
       {
         question: "Đi Cam Lộ giá bao nhiêu?",
-        answer: "400.000đ một khách, đón trả tận nơi, áp dụng cả hai chiều.",
+        answer: "450.000đ một khách, đón trả tận nơi, áp dụng cả hai chiều.",
       },
     ],
     nearby: ["dongHa", "laoBao", "gioLinh", "trieuPhong"],
