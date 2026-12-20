@@ -8,6 +8,61 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/kinh-nghiem-xe-ghep-da-nang-quang-tri.html",
+      "destination": "/bai-viet/tim-xe-ghep-da-nang-quang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/kinh-nghiem-xe-ghep-da-nang-quang-tri",
+      "destination": "/bai-viet/tim-xe-ghep-da-nang-quang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/so-sanh-xe-khach-va-xe-ghep.html",
+      "destination": "/bai-viet/so-sanh-xe-khach-va-xe-rieng",
+      "permanent": true
+    },
+    {
+      "source": "/so-sanh-xe-khach-va-xe-ghep",
+      "destination": "/bai-viet/so-sanh-xe-khach-va-xe-rieng",
+      "permanent": true
+    },
+    {
+      "source": "/bai-viet/da-nang-quang-tri",
+      "destination": "/bai-viet/dat-xe-rieng-da-nang-quang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/bai-viet/da-nang-quang-binh",
+      "destination": "/bai-viet/dat-xe-rieng-da-nang-quang-binh",
+      "permanent": true
+    },
+    {
+      "source": "/bai-viet/lich-trinh-xe-ghep-da-nang-hue",
+      "destination": "/bai-viet/transfer-da-nang-hue",
+      "permanent": true
+    },
+    {
+      "source": "/bai-viet/kinh-nghiem-xe-ghep-da-nang-quang-tri",
+      "destination": "/bai-viet/tim-xe-ghep-da-nang-quang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/bai-viet/meo-dat-xe-ghep-tiet-kiem",
+      "destination": "/xe-ghep-da-nang-quang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/bai-viet/so-sanh-xe-khach-va-xe-ghep",
+      "destination": "/bai-viet/so-sanh-xe-khach-va-xe-rieng",
+      "permanent": true
+    },
+    {
+      "source": "/bai-viet/xe-ghep-an-toan-cho-tre-em",
+      "destination": "/bai-viet/thue-xe-rieng-an-toan-cho-gia-dinh",
+      "permanent": true
+    },
+    {
       "source": "/(.*)",
       "has": [
         {

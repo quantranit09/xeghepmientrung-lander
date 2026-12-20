@@ -92,8 +92,6 @@ function validate(raw) {
 
   const errors = {};
   if (!data.phone) errors.phone = 'Required';
-  if (!data.pickup) errors.pickup = 'Required';
-  if (!data.dropoff) errors.dropoff = 'Required';
 
   return { ok: Object.keys(errors).length === 0, errors, data };
 }
@@ -134,8 +132,19 @@ function infoRow(label, value, strong = false) {
   `;
 }
 
+function hasValue(value) {
+  return Boolean(value) && value !== 'Chưa ghi';
+}
+
+function getRouteText(data) {
+  if (hasValue(data.pickup) || hasValue(data.dropoff)) {
+    return `${data.pickup || 'Chưa ghi'} ⇄ ${data.dropoff || 'Chưa ghi'}`;
+  }
+  return data.note || 'Khách để lại SĐT, gọi lại hỏi lịch trình';
+}
+
 function createEmailTemplate(data, meta) {
-  const routeText = `${data.pickup} ⇄ ${data.dropoff}`;
+  const routeText = getRouteText(data);
 
   return `
 <!doctype html>
@@ -170,22 +179,22 @@ function createEmailTemplate(data, meta) {
     <div class="card">
       <div class="header">
         <div class="brand">Bảo Trang Transport</div>
-        <h1>Yêu cầu báo giá xe riêng</h1>
-        <p class="sub">Xe riêng / xe hợp đồng / transfer 4, 5, 7 chỗ</p>
+        <h1>Yêu cầu đặt xe</h1>
+        <p class="sub">${escapeHtml(data.serviceType)}</p>
       </div>
       <div class="content">
         <p class="summary">${escapeHtml(routeText)}</p>
         <table role="presentation">
           ${infoRow('Tên khách', data.name)}
           ${infoRow('SĐT/Zalo', data.phone, true)}
-          ${infoRow('Điểm đón tận nơi', data.pickup)}
-          ${infoRow('Điểm trả tận nơi', data.dropoff)}
-          ${infoRow('Ngày sử dụng xe', data.date)}
-          ${infoRow('Giờ đón dự kiến', data.time)}
-          ${infoRow('Số khách', data.passengers)}
-          ${infoRow('Dòng xe mong muốn', data.vehicle)}
+          ${data.note ? infoRow('Lịch trình khách ghi', data.note, true) : ''}
+          ${hasValue(data.pickup) ? infoRow('Điểm đón tận nơi', data.pickup) : ''}
+          ${hasValue(data.dropoff) ? infoRow('Điểm trả tận nơi', data.dropoff) : ''}
+          ${data.date ? infoRow('Ngày sử dụng xe', data.date) : ''}
+          ${data.time ? infoRow('Giờ đón dự kiến', data.time) : ''}
+          ${data.passengers ? infoRow('Số khách', data.passengers) : ''}
+          ${data.vehicle ? infoRow('Dòng xe mong muốn', data.vehicle) : ''}
           ${infoRow('Dịch vụ', data.serviceType)}
-          ${data.note ? infoRow('Ghi chú', data.note) : ''}
         </table>
 
         <div class="note">
@@ -209,18 +218,18 @@ function createEmailTemplate(data, meta) {
 
 function createPlainTextMessage(data, meta) {
   return [
-    'BAO TRANG TRANSPORT - YEU CAU BAO GIA XE RIENG',
+    'BAO TRANG TRANSPORT - YEU CAU DAT XE',
     '======================================',
     `Ten khach: ${data.name}`,
     `SDT/Zalo: ${data.phone}`,
-    `Diem don tan noi: ${data.pickup}`,
-    `Diem tra tan noi: ${data.dropoff}`,
-    `Ngay su dung xe: ${data.date || 'Chua cung cap'}`,
-    `Gio don du kien: ${data.time || 'Chua cung cap'}`,
-    `So khach: ${data.passengers || 'Chua cung cap'}`,
-    `Dong xe mong muon: ${data.vehicle || 'Chua cung cap'}`,
+    data.note ? `Lich trinh khach ghi: ${data.note}` : '',
+    hasValue(data.pickup) ? `Diem don tan noi: ${data.pickup}` : '',
+    hasValue(data.dropoff) ? `Diem tra tan noi: ${data.dropoff}` : '',
+    data.date ? `Ngay su dung xe: ${data.date}` : '',
+    data.time ? `Gio don du kien: ${data.time}` : '',
+    data.passengers ? `So khach: ${data.passengers}` : '',
+    data.vehicle ? `Dong xe mong muon: ${data.vehicle}` : '',
     `Dich vu: ${data.serviceType}`,
-    data.note ? `Ghi chu: ${data.note}` : '',
     '',
     data.orderInfo || '',
     '',
@@ -253,12 +262,12 @@ module.exports = async function handler(req, res) {
     const html = createEmailTemplate(data, { ip, ua });
     const text = createPlainTextMessage(data, { ip, ua });
     const transporter = makeTransporter();
-    const routeText = `${data.pickup} ⇄ ${data.dropoff}`;
+    const routeText = getRouteText(data);
 
     const mailOptions = {
       from: `"Bảo Trang Transport" <${process.env.GMAIL_USER}>`,
       to: process.env.BOOKING_EMAIL_TO || DEFAULT_BOOKING_EMAIL_TO || process.env.GMAIL_USER,
-      subject: `[Bảo Trang] Yêu cầu báo giá xe riêng ${routeText}`,
+      subject: `[Bảo Trang] Khách ${data.phone} - ${routeText}`,
       html,
       text,
       headers: {

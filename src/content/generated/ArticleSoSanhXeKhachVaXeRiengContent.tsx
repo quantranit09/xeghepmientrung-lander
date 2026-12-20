@@ -3,6 +3,7 @@ import { ArticleShell } from "./Shared";
 export function ArticleSoSanhXeKhachVaXeRiengContent() {
   return (
     <ArticleShell
+      slug="so-sanh-xe-khach-va-xe-rieng"
       title="So sánh xe khách và xe riêng"
       summary="Xe khách, limousine, xe ghép và xe riêng khác nhau ở giá, điểm đón, giờ chạy, hành lý và mức chủ động của cả chuyến."
     >

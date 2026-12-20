@@ -2,15 +2,12 @@ import type { LucideIcon } from "lucide-react";
 import {
   BadgeCheck,
   CalendarCheck2,
-  Car,
   Clock3,
   Headphones,
   MapPin,
-  RefreshCw,
   Route,
   ShieldCheck,
   Sparkles,
-  UserRoundCheck,
   Users,
   WalletCards,
 } from "lucide-react";
@@ -32,9 +29,10 @@ export type Journey = {
   from: string;
   to: string;
   image: string;
-  description: string;
-  estimate: string;
-  guideHref?: string;
+  imageAlt: string;
+  priceLabel: string;
+  href: string;
+  linkLabel: string;
 };
 
 export type RoutePrice = {
@@ -91,7 +89,7 @@ export const heroBenefits: Benefit[] = [
   },
   {
     title: "Thoải mái",
-    description: "Không ghép lạ nếu bạn chọn xe riêng",
+    description: "Đi ghép tiết kiệm hoặc bao xe riêng, tùy bạn chọn",
     icon: Users,
     tone: "slate",
   },
@@ -102,38 +100,55 @@ export const journeys: Journey[] = [
     id: "danang-quangtri",
     from: "Đà Nẵng",
     to: "Quảng Trị",
-    image: "/assets/bao-trang/journey-da-nang.webp",
-    description: "Hải Lăng, TX Quảng Trị, Đông Hà; gửi địa chỉ cụ thể để tính chuyến.",
-    estimate: "~3-4 giờ",
-    guideHref: "/bai-viet/dat-xe-rieng-da-nang-quang-tri",
+    image: "/assets/bao-trang/journey-quang-tri.webp",
+    imageAlt: "Thành Cổ Quảng Trị",
+    priceLabel: "Xe ghép 350k-600k/khách",
+    href: "/xe-ghep-da-nang-quang-tri",
+    linkLabel: "Bảng giá xe ghép",
   },
   {
     id: "danang-dongha",
     from: "Đà Nẵng",
     to: "Đông Hà",
-    image: "/assets/bao-trang/journey-quang-tri.webp",
-    description: "Chặng khách hỏi nhiều cho công tác, về quê, khám bệnh hoặc đón sân bay.",
-    estimate: "~3.5-4 giờ",
-    guideHref: "/bai-viet/xe-da-nang-di-dong-ha",
+    image: "/assets/bao-trang/place-dong-ha.webp",
+    imageAlt: "Chợ Đông Hà, Quảng Trị",
+    priceLabel: "Xe ghép 400k/khách",
+    href: "/xe-ghep-da-nang-di-dong-ha",
+    linkLabel: "Xem tuyến",
   },
   {
     id: "danang-laobao",
     from: "Đà Nẵng",
     to: "Lao Bảo",
-    image: "/assets/bao-trang/journey-hue.webp",
-    description: "Xa hơn Đông Hà; nên nói rõ giờ cần đến, hành lý và điểm dừng.",
-    estimate: "~5-6 giờ",
-    guideHref: "/bai-viet/xe-da-nang-di-lao-bao",
+    image: "/assets/bao-trang/place-lao-bao.webp",
+    imageAlt: "Cửa khẩu quốc tế Lao Bảo",
+    priceLabel: "Xe ghép 600k/khách",
+    href: "/xe-ghep-da-nang-di-lao-bao",
+    linkLabel: "Xem tuyến",
   },
   {
     id: "danang-quangbinh",
     from: "Đà Nẵng",
     to: "Quảng Bình",
     image: "/assets/bao-trang/journey-quang-binh.webp",
-    description: "Lệ Thủy, Đồng Hới; hợp chuyến đi tiếp sau khi qua Huế hoặc Quảng Trị.",
-    estimate: "~4.5-5.5 giờ",
-    guideHref: "/bai-viet/dat-xe-rieng-da-nang-quang-binh",
+    imageAlt: "Núi đá vôi Quảng Bình",
+    priceLabel: "Xe riêng từ 2tr3/chuyến",
+    href: "/bai-viet/dat-xe-rieng-da-nang-quang-binh",
+    linkLabel: "Xem tuyến",
   },
+];
+
+export const seatPrices: RoutePrice[] = [
+  { id: "ghep-hailang", route: "Đà Nẵng ⇄ Hải Lăng", price: "350k/khách" },
+  { id: "ghep-lavang", route: "Đà Nẵng ⇄ La Vang", price: "400k/khách" },
+  { id: "ghep-txquangtri", route: "Đà Nẵng ⇄ TX Quảng Trị", price: "400k/khách" },
+  { id: "ghep-dongha", route: "Đà Nẵng ⇄ Đông Hà", price: "400k/khách" },
+  { id: "ghep-trieuphong", route: "Đà Nẵng ⇄ Triệu Phong", price: "400k/khách" },
+  { id: "ghep-camlo", route: "Đà Nẵng ⇄ Cam Lộ", price: "400k/khách" },
+  { id: "ghep-giolinh", route: "Đà Nẵng ⇄ Gio Linh", price: "450k/khách" },
+  { id: "ghep-cuaviet", route: "Đà Nẵng ⇄ Cửa Việt", price: "450k/khách" },
+  { id: "ghep-vinhlinh", route: "Đà Nẵng ⇄ Vĩnh Linh (Hồ Xá)", price: "500k/khách" },
+  { id: "ghep-laobao", route: "Đà Nẵng ⇄ Lao Bảo / Khe Sanh", price: "600k/khách" },
 ];
 
 export const routePrices: RoutePrice[] = [
@@ -232,26 +247,26 @@ export const vehicles: Vehicle[] = [
 
 export const whyChooseUs: Benefit[] = [
   {
-    title: "Tài xế quen tuyến",
-    description: "Biết điểm đón ở sân bay, Huế, Hải Lăng, Đông Hà",
-    icon: UserRoundCheck,
+    title: "Đón trả tận nơi",
+    description: "Đón ở sân bay, ga, khách sạn, nhà riêng; trả tận nhà, không phải ra bến.",
+    icon: MapPin,
     tone: "green",
   },
   {
-    title: "Xe sạch, đi êm",
-    description: "Dọn xe trước chuyến, nhắc nếu cần xe rộng hơn",
-    icon: Car,
+    title: "Giờ đi theo lịch bạn",
+    description: "Không chờ giờ xe chạy cố định. Hẹn giờ đón khi đặt chỗ.",
+    icon: Clock3,
     tone: "blue",
   },
   {
-    title: "Báo giá trước",
-    description: "Nói rõ một chiều, khứ hồi, chờ, ghé thêm điểm",
+    title: "Giá rõ trước chuyến",
+    description: "Xe ghép tính theo khách và điểm đến. Bao xe báo giá trước, gồm cả chờ, ghé thêm điểm.",
     icon: WalletCards,
     tone: "amber",
   },
   {
-    title: "Zalo/SĐT nhanh",
-    description: "Dễ gửi định vị, vé bay, số vali",
+    title: "Đặt qua Zalo/SĐT",
+    description: "Gửi định vị, giờ bay, số vali qua Zalo 0826 430 430.",
     icon: Headphones,
     tone: "slate",
   },
@@ -278,10 +293,4 @@ export const bookingSteps: ProcessStep[] = [
     description: "Tài xế gọi trước giờ đón và chạy theo lịch đã chốt",
     icon: Sparkles,
   },
-];
-
-export const formSupportItems = [
-  { label: "Giá theo chuyến", icon: BadgeCheck },
-  { label: "Căn giờ đón", icon: RefreshCw },
-  { label: "Đón đúng điểm", icon: ShieldCheck },
 ];

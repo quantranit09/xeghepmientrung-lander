@@ -3,6 +3,7 @@ import { ArticleShell } from "./Shared";
 export function ArticleMeoDatXeHopDongTietKiemContent() {
   return (
     <ArticleShell
+      slug="meo-dat-xe-hop-dong-tiet-kiem"
       title="Mẹo đặt xe hợp đồng tiết kiệm khi đi liên tỉnh"
       summary="Muốn hỏi giá xe hợp đồng đỡ phát sinh, hãy gom lịch trình rõ, chọn giờ đi hợp lý và báo trước các điểm dừng."
     >

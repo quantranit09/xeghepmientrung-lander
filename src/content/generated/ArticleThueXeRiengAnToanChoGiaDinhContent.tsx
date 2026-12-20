@@ -3,6 +3,7 @@ import { ArticleShell } from "./Shared";
 export function ArticleThueXeRiengAnToanChoGiaDinhContent() {
   return (
     <ArticleShell
+      slug="thue-xe-rieng-an-toan-cho-gia-dinh"
       title="Thuê xe riêng an toàn cho gia đình"
       summary="Gia đình có trẻ em, người lớn tuổi hoặc nhiều hành lý nên chọn xe phù hợp, chốt giờ nghỉ và gửi yêu cầu hỗ trợ trước chuyến."
     >

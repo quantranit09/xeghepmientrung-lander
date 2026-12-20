@@ -22,7 +22,8 @@ export function Footer() {
         <div className="footer-links">
           <h3>Dịch vụ</h3>
           <Link href={campaignPages.xeRieng.route}>Xe riêng theo chuyến</Link>
-          <Link href={campaignPages.xeGhep.route}>Xe ghép / hỏi chỗ</Link>
+          <Link href={campaignPages.xeGhep.route}>Xe ghép Đà Nẵng - Quảng Trị</Link>
+          <Link href={campaignPages.xeGhepQuangTriDaNang.route}>Xe ghép Quảng Trị - Đà Nẵng</Link>
           <Link href={campaignPages.pricing.route}>Bảng giá tham khảo</Link>
           <Link href={campaignPages.serviceArea.route}>Khu vực phục vụ</Link>
         </div>

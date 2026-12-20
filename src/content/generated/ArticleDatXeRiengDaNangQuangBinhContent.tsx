@@ -3,6 +3,7 @@ import { ArticleShell } from "./Shared";
 export function ArticleDatXeRiengDaNangQuangBinhContent() {
   return (
     <ArticleShell
+      slug="dat-xe-rieng-da-nang-quang-binh"
       title="Đặt xe riêng Đà Nẵng ⇄ Quảng Bình"
       summary="Chặng dài Đà Nẵng ⇄ Quảng Bình cần chuẩn bị kỹ lịch trình, hành lý và điểm nghỉ để chuyến transfer thoải mái hơn."
     >

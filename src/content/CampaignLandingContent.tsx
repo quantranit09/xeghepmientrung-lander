@@ -11,10 +11,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { TripRequestForm } from "@/components/landing/TripRequestForm";
 import { VehicleCard } from "@/components/landing/VehicleCard";
-import { journeys, routePrices, vehicles } from "@/data/landing";
+import { JourneyCard } from "@/components/landing/JourneyCard";
+import { journeys, routePrices, seatPrices, vehicles } from "@/data/landing";
 import { site } from "@/lib/site";
 import { PageShell } from "@/components/landing/PageShell";
 import { campaignPages, type CampaignPage } from "./campaign-pages";
+import { xeGhepDestinationBySeatPriceId, xeGhepPath } from "./xe-ghep-routes";
 
 function CampaignShowcase({ page }: { page: CampaignPage }) {
   if (page.id === "serviceArea") {
@@ -35,31 +37,7 @@ function CampaignShowcase({ page }: { page: CampaignPage }) {
         </div>
         <div className="site-container journey-grid">
           {journeys.map((journey) => (
-            <article className="journey-card" key={journey.id}>
-              <div className="journey-card__body">
-                <h3>
-                  <span>{journey.from}</span>
-                  <b>⇄</b>
-                  <span>{journey.to}</span>
-                </h3>
-                <p>{journey.description}</p>
-              </div>
-              <div className="journey-card__image">
-                <Image
-                  src={journey.image}
-                  alt={`${journey.from} đến ${journey.to}`}
-                  fill
-                  sizes="(max-width: 768px) 64px, 25vw"
-                />
-              </div>
-              <div className="journey-card__footer">
-                <span>{journey.estimate}</span>
-                <Link href={journey.guideHref ?? campaignPages.contact.route}>
-                  Xem chi tiết
-                  <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-            </article>
+            <JourneyCard journey={journey} key={journey.id} />
           ))}
         </div>
       </section>
@@ -121,9 +99,9 @@ function CampaignShowcase({ page }: { page: CampaignPage }) {
         <div>
           <span className="section-kicker section-kicker--price">
             <WalletCards size={22} aria-hidden="true" />
-            {page.id === "pricing" ? "Bảng giá tham khảo" : "Giá tuyến phổ biến"}
+            {page.id === "pricing" ? "Bảng giá xe riêng" : "Giá tuyến phổ biến"}
           </span>
-          <h2>Xem nhanh giá bao xe để so trước khi đặt</h2>
+          <h2>{page.id === "pricing" ? "Xe riêng / bao xe 4-7 chỗ, giá mỗi chuyến" : "Xem nhanh giá bao xe để so trước khi đặt"}</h2>
         </div>
         {page.id === "pricing" ? (
           <Link className="section-link" href={campaignPages.fleet.route}>
@@ -146,7 +124,7 @@ function CampaignShowcase({ page }: { page: CampaignPage }) {
         ))}
       </div>
       <p className="site-container price-note">
-        Đây là khung giá xe riêng / bao chuyến để anh/chị tham khảo trước. Giá cuối sẽ được báo lại theo điểm đón, điểm
+        Đây là khung giá xe riêng / bao chuyến để bạn tham khảo trước. Giá cuối sẽ được báo lại theo điểm đón, điểm
         trả, giờ đi, số khách và hành lý thực tế.
       </p>
     </section>
@@ -155,13 +133,16 @@ function CampaignShowcase({ page }: { page: CampaignPage }) {
 
 export function CampaignLandingContent({ page }: { page: CampaignPage }) {
   const relatedPages = Object.values(campaignPages).filter((item) => item.id !== page.id);
-  const isXeGhepPage = page.id === "xeGhep";
+  const isReverseXeGhep = page.id === "xeGhepQuangTriDaNang";
+  const isXeGhepPage = page.id === "xeGhep" || isReverseXeGhep;
+  const isPricing = page.id === "pricing";
+  const showSeatPrices = isXeGhepPage || isPricing;
   const xeGhepFormCopy = {
-    title: "Hỏi chỗ xe ghép Đà Nẵng - Quảng Trị",
-    description: "Điền điểm đón, điểm trả, giờ đi và số khách; Bảo Trang báo lại chuyến phù hợp qua SĐT/Zalo.",
-    submitLabel: "Gửi để hỏi chỗ",
-    serviceType: "Xe ghép Đà Nẵng - Quảng Trị",
-    formName: "xe_ghep_trip_request",
+    title: "Đặt chỗ xe ghép",
+    description: "Để lại số điện thoại, bên mình gọi lại xếp chuyến và báo giá.",
+    submitLabel: "Gửi, gọi lại cho tôi",
+    serviceType: isReverseXeGhep ? "Xe ghép Quảng Trị - Đà Nẵng" : "Xe ghép Đà Nẵng - Quảng Trị",
+    formName: isReverseXeGhep ? "xe_ghep_qt_dn_trip_request" : "xe_ghep_trip_request",
     submittingMessage: "Đang gửi thông tin chuyến đi, chờ một chút nhé.",
     successMessage: "Bảo Trang đã nhận thông tin. Bên em sẽ gọi hoặc nhắn Zalo lại sớm.",
     dialogTitle: "Đã nhận thông tin",
@@ -225,6 +206,57 @@ export function CampaignLandingContent({ page }: { page: CampaignPage }) {
           </div>
         </section>
 
+        {showSeatPrices ? (
+          <section className="campaign-section" id="bang-gia-xe-ghep">
+            <div className="site-container section-heading-row">
+              <div>
+                <span className="section-kicker section-kicker--price">
+                  <WalletCards size={22} aria-hidden="true" />
+                  Bảng giá xe ghép
+                </span>
+                <h2>
+                  {isReverseXeGhep
+                    ? "Giá xe ghép Quảng Trị đi Đà Nẵng theo điểm đón"
+                    : isPricing
+                      ? "Xe ghép, giá mỗi khách theo điểm"
+                      : "Giá xe ghép Đà Nẵng ⇄ Quảng Trị theo điểm"}
+                </h2>
+              </div>
+            </div>
+            <div className="site-container price-grid">
+              {seatPrices.map((item) => {
+                const destination = xeGhepDestinationBySeatPriceId(item.id);
+                const label = isReverseXeGhep ? `${item.route.replace("Đà Nẵng ⇄ ", "")} → Đà Nẵng` : item.route;
+                return destination ? (
+                  <Link
+                    className="price-card price-card--link"
+                    href={xeGhepPath(destination, isReverseXeGhep ? "ve" : "di")}
+                    key={item.id}
+                  >
+                    <span>{label}</span>
+                    <strong>{item.price}</strong>
+                  </Link>
+                ) : (
+                  <article className="price-card" key={item.id}>
+                    <span>{label}</span>
+                    <strong>{item.price}</strong>
+                  </article>
+                );
+              })}
+            </div>
+            <p className="site-container price-note">
+              Giá mỗi khách, đón trả tận nơi, áp dụng cả hai chiều. Tết, lễ báo giá riêng.{" "}
+              {isReverseXeGhep ? (
+                <Link href={campaignPages.xeGhep.route}>Xem chiều Đà Nẵng đi Quảng Trị</Link>
+              ) : (
+                <Link href={campaignPages.xeGhepQuangTriDaNang.route}>Xem chiều Quảng Trị về Đà Nẵng</Link>
+              )}
+            </p>
+          </section>
+        ) : null}
+
+        {isPricing ? <CampaignShowcase page={page} /> : null}
+
         <section className="campaign-section campaign-section--soft">
           <div className="site-container campaign-copy-grid">
             <article className="campaign-panel campaign-panel--answer">
@@ -263,7 +295,7 @@ export function CampaignLandingContent({ page }: { page: CampaignPage }) {
           </div>
         </section>
 
-        <CampaignShowcase page={page} />
+        {isPricing ? null : <CampaignShowcase page={page} />}
 
         {page.id !== "fleet" ? (
           <section className="campaign-section campaign-section--soft">
@@ -271,7 +303,7 @@ export function CampaignLandingContent({ page }: { page: CampaignPage }) {
               {relatedPages.slice(0, 4).map((item) => (
                 <Link className="guide-card" href={item.route} key={item.id}>
                   <h3>{item.navLabel}</h3>
-                  <p>{item.llmsDescription}</p>
+                  <p>{item.cardDescription}</p>
                   <span>
                     Xem trang
                     <ArrowRight size={14} aria-hidden="true" />

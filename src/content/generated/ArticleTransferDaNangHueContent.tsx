@@ -3,12 +3,13 @@ import { ArticleShell } from "./Shared";
 export function ArticleTransferDaNangHueContent() {
   return (
     <ArticleShell
+      slug="transfer-da-nang-hue"
       title="Transfer Đà Nẵng ⇄ Huế bằng xe riêng"
       summary="Transfer Đà Nẵng ⇄ Huế là lựa chọn linh hoạt cho khách sân bay, khách sạn, gia đình và lịch trình tham quan trong ngày."
     >
       <div className="article-callout">
         <p>
-          Transfer Đà Nẵng ⇄ Huế phù hợp khi bạn cần xe riêng đón tận nơi, chủ động giờ đi và có thể dừng nghỉ theo lịch
+          Transfer Đà Nẵng ⇄ Huế phù hợp khi bạn cần xe riêng đón, trả tận nơi, chủ động giờ đi và có thể dừng nghỉ theo lịch
           trình. Đây là chặng được nhiều khách chọn cho sân bay, khách sạn, công tác ngắn ngày hoặc đi Huế trong ngày.
         </p>
       </div>

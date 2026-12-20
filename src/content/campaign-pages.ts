@@ -1,6 +1,7 @@
 export type CampaignPageId =
   | "xeRieng"
   | "xeGhep"
+  | "xeGhepQuangTriDaNang"
   | "serviceArea"
   | "pricing"
   | "fleet"
@@ -36,11 +37,14 @@ export type CampaignPage = {
   planning: string[];
   sections: CampaignSection[];
   llmsDescription: string;
+  /** Mô tả ngắn cho thẻ liên kết giữa các trang */
+  cardDescription: string;
 };
 
 export const campaignPageIds = [
   "xeRieng",
   "xeGhep",
+  "xeGhepQuangTriDaNang",
   "serviceArea",
   "pricing",
   "fleet",
@@ -102,61 +106,119 @@ export const campaignPages = {
     ],
     llmsDescription:
       "Xe riêng / xe hợp đồng Đà Nẵng - Quảng Trị cho chuyến cần đúng giờ, đi thẳng và chốt giá trước.",
+    cardDescription: "Bao xe 4-7 chỗ theo giờ bạn chọn, đi thẳng, chốt giá trước chuyến.",
   },
   xeGhep: {
     id: "xeGhep",
     navLabel: "Xe ghép",
     route: "/xe-ghep-da-nang-quang-tri",
-    title: "Xe ghép Đà Nẵng đi Quảng Trị | Hỏi chỗ nhanh",
+    title: "Xe ghép Đà Nẵng Quảng Trị từ 350k | Bảo Trang",
     description:
-      "Hỏi xe ghép Đà Nẵng đi Quảng Trị: gửi điểm đón, điểm trả, giờ đi và số khách để Bảo Trang báo chuyến còn chỗ hoặc giá bao xe.",
-    kicker: "Hỏi xe ghép trong ngày",
-    headline: "Xe ghép Đà Nẵng đi Quảng Trị",
+      "Xe ghép Đà Nẵng - Quảng Trị từ 350.000đ/khách, đón, trả tận nơi: sân bay, khách sạn, nhà riêng. Giờ đi theo lịch bạn hẹn. Gọi/Zalo 0826 430 430.",
+    kicker: "Xe ghép từ 350k/khách",
+    headline: "Xe ghép Đà Nẵng ⇄ Quảng Trị",
     summary:
-      "Anh/chị đi 1-2 người, hành lý gọn và muốn tiết kiệm chi phí? Gửi điểm đón, điểm trả, giờ đi dự kiến; Bảo Trang sẽ xem chuyến ghép phù hợp và báo lại rõ giá, giờ đón, điểm hẹn.",
+      "Đi một, hai người và hành lý gọn thì đi ghép là rẻ nhất mà vẫn được đón, trả tận nơi. Bạn hẹn giờ, bên mình gom khách cùng chiều rồi gọi lại báo giờ xe tới.",
     heroImage: "/assets/bao-trang/hero-dragon-bridge-transfer.webp",
-    heroAlt: "Xe đón khách từ Đà Nẵng đi Quảng Trị",
-    answerTitle: "Khi nào nên đi xe ghép?",
+    heroAlt: "Xe ghép Đà Nẵng đi Quảng Trị đón, trả tận nơi",
+    answerTitle: "Xe ghép Đà Nẵng - Quảng Trị giá bao nhiêu?",
     answer:
-      "Xe ghép hợp với khách đi một mình hoặc hai người, không quá gấp giờ và hành lý vừa phải. Nếu đi sân bay, đi cùng trẻ nhỏ, có người lớn tuổi hoặc cần trả tận nhà ở xã xa, anh/chị nên hỏi thêm giá bao xe để so cho dễ quyết.",
+      "350.000đ một khách đi Hải Lăng; La Vang, TX Quảng Trị, Đông Hà, Triệu Phong, Cam Lộ 400.000đ; Gio Linh, Cửa Việt 450.000đ; Vĩnh Linh 500.000đ; Lao Bảo 600.000đ. Giá áp dụng cả hai chiều. Xe đón, trả tận nơi: đón ở sân bay, khách sạn, nhà riêng tại Đà Nẵng, trả tận nhà ở Quảng Trị. Đi Đông Hà mất khoảng 3-4 tiếng.",
     facts: [
-      { label: "Phù hợp", value: "1-2 khách, ít vali, linh hoạt giờ đón" },
-      { label: "Tuyến hay hỏi", value: "Đà Nẵng, sân bay, Hải Lăng, Đông Hà" },
-      { label: "Nên chốt trước", value: "Giá ghế, điểm hẹn, giờ đón và hành lý" },
+      { label: "Giá xe ghép", value: "350k-600k/khách tùy điểm" },
+      { label: "Giờ chạy", value: "Theo giờ bạn hẹn, không cố định" },
+      { label: "Hay chạy", value: "Đà Nẵng, sân bay, Hải Lăng, Đông Hà" },
     ],
-    detailsTitle: "Trước khi đặt, nên hỏi rõ",
+    detailsTitle: "Đi ghép cần biết",
     details: [
-      "Xe đón tận nơi hay hẹn ở điểm thuận tuyến như sân bay, bến xe, khách sạn.",
-      "Giá tính theo ghế hay theo nhóm, đã gồm phí cao tốc/cầu đường chưa.",
-      "Giờ đón dự kiến và thời gian chờ gom khách, nhất là chuyến đi sân bay.",
-      "Có nhận vali lớn, thùng hàng, xe đẩy em bé hoặc trả tận địa chỉ ở Quảng Trị không.",
+      "Xe không có giờ cố định, chạy theo lịch khách hẹn. Đặt càng sớm càng dễ ghép, nhất là chuyến ra sân bay.",
+      "Xe có thể ghé đón thêm khách cùng chiều, nên tính dư chút thời gian so với đi xe riêng.",
+      "Mang vali lớn, thùng hàng hay xe đẩy em bé thì báo trước để bên mình xếp chỗ.",
+      "Nhà ở xã xa thì ghi rõ địa chỉ khi đặt để bên mình tính đường trả.",
     ],
-    planningTitle: "Nhắn gì để được báo nhanh?",
+    planningTitle: "Nhắn gì để đặt nhanh?",
     planning: [
-      "Đón ở đâu tại Đà Nẵng: sân bay, ga, khách sạn hay địa chỉ nhà.",
-      "Trả ở đâu tại Quảng Trị: Hải Lăng, TX Quảng Trị, Đông Hà, La Vang, Lao Bảo...",
-      "Đi ngày nào, khoảng mấy giờ, mấy khách, mang mấy vali.",
-      "Nếu muốn so thêm bao xe 4 chỗ hoặc 7 chỗ, ghi rõ ngay trong tin nhắn.",
+      "Đón ở đâu: sân bay, ga, khách sạn hay số nhà ở Đà Nẵng.",
+      "Xuống ở đâu: Hải Lăng, TX Quảng Trị, Đông Hà, La Vang, Lao Bảo...",
+      "Ngày đi, giờ muốn đi, mấy người, mấy vali.",
+      "Muốn so giá bao xe 4 hoặc 7 chỗ thì nhắn luôn một thể.",
     ],
     sections: [
       {
-        title: "Cách hỏi xe ghép",
+        title: "Đặt xe ghép thế nào?",
         body:
-          "Điền form hoặc nhắn Zalo lịch trình ngắn gọn. Bên em sẽ xem chuyến đang có, báo lại còn chỗ không, đón ở đâu, mấy giờ và chi phí dự kiến.",
+          "Gọi hoặc nhắn Zalo 0826 430 430, hay điền form ở trên. Bên mình gọi lại xác nhận giờ đón, chỗ đón và giá.",
       },
       {
-        title: "Chặng nào dễ ghép hơn?",
+        title: "Chặng nào dễ ghép?",
         body:
-          "Sân bay Đà Nẵng, trung tâm Đà Nẵng, Hải Lăng, TX Quảng Trị và Đông Hà thường dễ sắp chuyến hơn. Đi Vĩnh Linh, Lao Bảo hoặc xã xa nên hỏi sớm.",
+          "Sân bay, trung tâm Đà Nẵng, Hải Lăng, TX Quảng Trị, Đông Hà có nhiều khách đi lại nên dễ có người cùng chiều. Đi Vĩnh Linh, Lao Bảo hay xã xa thì nên đặt sớm hơn.",
       },
       {
-        title: "Khi nào nên hỏi bao xe?",
+        title: "Khi nào bao xe lại hợp hơn?",
         body:
-          "Nếu đi 2-4 người, có nhiều hành lý hoặc cần đón trả đúng nhà, cứ hỏi thêm giá bao xe. Chia theo đầu người đôi khi không chênh nhiều mà chủ động hơn.",
+          "Đi nhóm 3-4 người, nhiều đồ hoặc cần tới đúng giờ thì hỏi thử giá bao xe. Chia theo đầu người nhiều khi chênh không bao nhiêu mà chủ động hơn hẳn.",
       },
     ],
     llmsDescription:
-      "Hỏi xe ghép Đà Nẵng đi Quảng Trị, báo chỗ còn trống và gợi ý bao xe khi cần chủ động hơn.",
+      "Xe ghép Đà Nẵng - Quảng Trị 350.000-600.000đ/khách tùy điểm (Hải Lăng 350k; Đông Hà, TX Quảng Trị 400k), đón, trả tận nơi, giờ đi theo lịch khách hẹn.",
+    cardDescription: "350k-600k/khách tùy điểm, đón ở Đà Nẵng, trả tận nhà ở Quảng Trị.",
+  },
+  xeGhepQuangTriDaNang: {
+    id: "xeGhepQuangTriDaNang",
+    navLabel: "Xe ghép Quảng Trị - Đà Nẵng",
+    route: "/xe-ghep-quang-tri-da-nang",
+    title: "Xe ghép Quảng Trị đi Đà Nẵng từ 350k | Bảo Trang",
+    description:
+      "Xe ghép Quảng Trị đi Đà Nẵng 350k-600k/khách: đón tận nhà ở Đông Hà, Hải Lăng, TX Quảng Trị, trả tận nơi ở sân bay, khách sạn, nhà riêng. Gọi/Zalo 0826 430 430.",
+    kicker: "Xe ghép từ 350k/khách",
+    headline: "Xe ghép Quảng Trị → Đà Nẵng",
+    summary:
+      "Xe đón tận nhà ở Đông Hà, Hải Lăng, TX Quảng Trị và các huyện, trả tận nơi ở Đà Nẵng: sân bay, ga, khách sạn hay nhà người thân. Bạn hẹn giờ cần có mặt, bên mình gọi lại báo giờ xe tới đón.",
+    heroImage: "/assets/bao-trang/journey-quang-tri.webp",
+    heroAlt: "Xe ghép Quảng Trị đi Đà Nẵng đón, trả tận nơi",
+    answerTitle: "Xe ghép Quảng Trị đi Đà Nẵng giá bao nhiêu?",
+    answer:
+      "Đón ở Hải Lăng là 350.000đ một khách; La Vang, TX Quảng Trị, Đông Hà, Triệu Phong, Cam Lộ 400.000đ; Gio Linh, Cửa Việt 450.000đ; Vĩnh Linh 500.000đ; Lao Bảo, Khe Sanh 600.000đ. Giá giống chiều Đà Nẵng đi Quảng Trị. Xe đón tận nhà ở Quảng Trị, trả tận nơi ở Đà Nẵng. Từ Đông Hà vào Đà Nẵng mất khoảng 3-4 tiếng.",
+    facts: [
+      { label: "Giá xe ghép", value: "350k-600k/khách tùy điểm đón" },
+      { label: "Giờ chạy", value: "Theo giờ bạn hẹn, không cố định" },
+      { label: "Trả khách", value: "Sân bay, ga, khách sạn, nhà riêng" },
+    ],
+    detailsTitle: "Đi ghép vào Đà Nẵng cần biết",
+    details: [
+      "Đi ra sân bay thì báo giờ cất cánh, bên mình tính giờ đón ở Quảng Trị cho kịp làm thủ tục.",
+      "Xe có thể ghé đón thêm khách cùng chiều, nên tính dư chút thời gian so với đi xe riêng.",
+      "Mang vali lớn, thùng hàng hay xe đẩy em bé thì báo trước để bên mình xếp chỗ.",
+      "Nhà ở xã xa thì ghi rõ địa chỉ hoặc gửi vị trí Zalo để tài xế tới đúng chỗ.",
+    ],
+    planningTitle: "Nhắn gì để đặt nhanh?",
+    planning: [
+      "Đón ở đâu: số nhà hoặc vị trí Zalo ở Đông Hà, Hải Lăng, TX Quảng Trị...",
+      "Xuống ở đâu tại Đà Nẵng: sân bay, ga, khách sạn, địa chỉ nhà.",
+      "Ngày đi, giờ cần có mặt ở Đà Nẵng, mấy người, mấy vali.",
+      "Đi nhóm thì nhắn luôn để bên mình so giá bao xe 4 hoặc 7 chỗ.",
+    ],
+    sections: [
+      {
+        title: "Đặt xe ghép vào Đà Nẵng thế nào?",
+        body:
+          "Gọi hoặc nhắn Zalo 0826 430 430, hay điền form ở trên. Bên mình gọi lại xác nhận giờ đón, chỗ đón và giá.",
+      },
+      {
+        title: "Đi ra sân bay Đà Nẵng có kịp không?",
+        body:
+          "Có, miễn là báo giờ bay khi đặt. Đi ghép thì xe ghé đón thêm khách nên bên mình sẽ hẹn giờ đón sớm hơn. Cần chắc giờ tuyệt đối thì nên bao xe riêng.",
+      },
+      {
+        title: "Khi nào bao xe lại hợp hơn?",
+        body:
+          "Đi nhóm 3-4 người, nhiều đồ, chở người già hoặc người đi khám bệnh thì hỏi thử giá bao xe. Chia theo đầu người nhiều khi chênh không bao nhiêu mà chủ động hơn hẳn.",
+      },
+    ],
+    llmsDescription:
+      "Xe ghép Quảng Trị đi Đà Nẵng 350.000-600.000đ/khách tùy điểm đón (Hải Lăng 350k; Đông Hà, TX Quảng Trị 400k), đón tận nhà, trả tận nơi ở sân bay, khách sạn, nhà riêng.",
+    cardDescription: "Đón tận nhà ở Quảng Trị, trả ở sân bay, khách sạn, nhà riêng tại Đà Nẵng.",
   },
   serviceArea: {
     id: "serviceArea",
@@ -212,6 +274,7 @@ export const campaignPages = {
     ],
     llmsDescription:
       "Các điểm đón/trả chính ở Đà Nẵng, Hải Lăng, Đông Hà, La Vang, Lao Bảo và chặng lân cận.",
+    cardDescription: "Hải Lăng, Đông Hà, La Vang, Lao Bảo và các điểm đón, trả thường gặp.",
   },
   pricing: {
     id: "pricing",
@@ -219,22 +282,22 @@ export const campaignPages = {
     route: "/bang-gia-xe-da-nang-quang-tri",
     title: "Bảng giá xe Đà Nẵng Quảng Trị | Bảo Trang",
     description:
-      "Xem bảng giá xe Đà Nẵng - Quảng Trị tham khảo theo chuyến: Hải Lăng, Đông Hà, Gio Linh, Vĩnh Linh, Lao Bảo, Quảng Bình. Gửi lịch trình để chốt giá.",
+      "Bảng giá xe Đà Nẵng - Quảng Trị: xe ghép 350k-600k/khách theo điểm, xe riêng / bao xe từ 1tr5/chuyến. Hải Lăng, Đông Hà, Gio Linh, Vĩnh Linh, Lao Bảo, Quảng Bình.",
     kicker: "Bảng giá xe",
     headline: "Bảng giá xe Đà Nẵng ⇄ Quảng Trị",
     summary:
-      "Giá trên thị trường có nhiều kiểu: ghép theo ghế, limousine theo điểm hẹn, hoặc bao xe riêng. Bảng dưới đây dành cho xe riêng / xe hợp đồng của Bảo Trang, tính theo chuyến và xác nhận lại theo lịch thật.",
-    heroImage: "/assets/bao-trang/vehicle-innova.webp",
-    heroAlt: "Bảng giá xe Đà Nẵng Quảng Trị theo chuyến",
-    answerTitle: "Giá xe được tính theo chuyến như thế nào?",
+      "Hai cách đi: xe ghép tính theo khách, xe riêng / bao xe tính theo chuyến. Cả hai đều đón trả tận nơi, chiều đi và chiều về cùng giá.",
+    heroImage: "/assets/bao-trang/journey-quang-tri.webp",
+    heroAlt: "Thành Cổ Quảng Trị",
+    answerTitle: "Nên chọn xe ghép hay bao xe?",
     answer:
-      "Giá không chỉ là số km. Một chuyến sân bay Đà Nẵng về Hải Lăng khác chuyến đi Đông Hà, Vĩnh Linh hay Lao Bảo; xe 4 chỗ cũng khác xe 7 chỗ, xe chờ hoặc ghé thêm Huế. Bảng giá là khung để ước tính, còn giá cuối cùng nên chốt qua hotline/Zalo sau khi gửi đủ lịch trình.",
+      "Đi 1-2 người, hành lý gọn thì xe ghép rẻ hơn: giá cố định theo điểm, đã gồm đón trả tận nơi. Đi 3-4 người, nhiều vali, có người già, trẻ nhỏ hoặc cần đến đúng giờ thì so thêm giá bao xe. Ví dụ đi Đông Hà: 4 khách đi ghép là 1,6 triệu, bao xe từ 1,7 triệu nhưng đi thẳng, không ghé đón khách khác.",
     facts: [
-      { label: "Giá hiển thị", value: "Khung tham khảo cho xe riêng / bao chuyến" },
-      { label: "Cách báo giá", value: "Theo loại xe, điểm trả cuối và giờ đi" },
-      { label: "Nhận giá chính xác", value: "Gửi lịch trình thật qua hotline/Zalo" },
+      { label: "Xe ghép", value: "350k-600k/khách theo điểm" },
+      { label: "Xe riêng / bao xe", value: "Từ 1tr5/chuyến" },
+      { label: "Hai chiều", value: "Cùng giá, đón trả tận nơi" },
     ],
-    detailsTitle: "Yếu tố làm giá thay đổi",
+    detailsTitle: "Giá bao xe thay đổi theo",
     details: [
       "Loại xe: xe 4 chỗ, xe điện 5 chỗ, xe 7 chỗ hoặc xe 16 chỗ.",
       "Điểm trả cuối: Hải Lăng thường khác Đông Hà; Lao Bảo, Vĩnh Linh, Quảng Bình là chặng xa hơn.",
@@ -250,9 +313,9 @@ export const campaignPages = {
     ],
     sections: [
       {
-        title: "Bảng giá giúp ước tính nhanh",
+        title: "Giá xe ghép là giá cố định",
         body:
-          "Bạn có thể xem trước khung chi phí cho các tuyến hay gặp như Đà Nẵng - Hải Lăng, Đông Hà, Lao Bảo trước khi gọi hoặc nhắn Zalo.",
+          "Giá xe ghép trong bảng là giá mỗi khách, đã gồm đón trả tận nơi. Tết, lễ báo giá riêng.",
       },
       {
         title: "Giá thay đổi theo lịch trình",
@@ -266,7 +329,8 @@ export const campaignPages = {
       },
     ],
     llmsDescription:
-      "Bảng giá tham khảo cho xe riêng / bao chuyến Đà Nẵng - Quảng Trị và cách chốt giá rõ ràng.",
+      "Bảng giá xe Đà Nẵng - Quảng Trị: xe ghép 350.000-600.000đ/khách theo điểm, xe riêng / bao xe từ 1.500.000đ/chuyến.",
+    cardDescription: "Giá xe ghép theo khách và giá bao xe theo chuyến cho từng điểm.",
   },
   fleet: {
     id: "fleet",
@@ -322,6 +386,7 @@ export const campaignPages = {
     ],
     llmsDescription:
       "Gợi ý chọn xe 4 chỗ, xe điện 5 chỗ, xe 7 chỗ hoặc 16 chỗ theo số khách và hành lý.",
+    cardDescription: "Xe điện 5 chỗ, xe 7 chỗ và xe 16 chỗ cho nhóm đông.",
   },
   contact: {
     id: "contact",
@@ -377,5 +442,6 @@ export const campaignPages = {
     ],
     llmsDescription:
       "Hotline, Zalo và form báo giá cho khách cần đặt xe Đà Nẵng - Quảng Trị rõ lịch, rõ điểm.",
+    cardDescription: "Gọi, nhắn Zalo 0826 430 430 hoặc để lại số điện thoại.",
   },
 } satisfies Record<CampaignPageId, CampaignPage>;

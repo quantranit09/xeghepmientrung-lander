@@ -199,7 +199,7 @@ const routeKeywordArticles = {
     ],
     faq: [
       {
-        question: "Xe Đà Nẵng đi Đông Hà có đón tận nơi không?",
+        question: "Xe Đà Nẵng đi Đông Hà có đón, trả tận nơi không?",
         answer:
           "Có. Dịch vụ hỗ trợ đón tại sân bay, khách sạn, ga, nhà riêng và trả tại địa chỉ cụ thể ở Đông Hà.",
       },
@@ -494,9 +494,9 @@ const routeKeywordArticles = {
   },
 } satisfies Record<string, RouteKeywordArticleData>;
 
-function RouteKeywordArticle({ data }: { data: RouteKeywordArticleData }) {
+function RouteKeywordArticle({ slug, data }: { slug: string; data: RouteKeywordArticleData }) {
   return (
-    <ArticleShell title={data.title} summary={data.summary}>
+    <ArticleShell slug={slug} title={data.title} summary={data.summary}>
       <div className="article-callout">
         <p>{data.callout}</p>
       </div>
@@ -610,32 +610,35 @@ function RouteKeywordArticle({ data }: { data: RouteKeywordArticleData }) {
 }
 
 export function ArticleThueXeDaNangDiHaiLangContent() {
-  return <RouteKeywordArticle data={routeKeywordArticles.haiLang} />;
+  return <RouteKeywordArticle slug="thue-xe-da-nang-di-hai-lang" data={routeKeywordArticles.haiLang} />;
 }
 
 export function ArticleXeDaNangDiDongHaContent() {
-  return <RouteKeywordArticle data={routeKeywordArticles.dongHa} />;
+  return <RouteKeywordArticle slug="xe-da-nang-di-dong-ha" data={routeKeywordArticles.dongHa} />;
 }
 
 export function ArticleXeSanBayDaNangDiQuangTriContent() {
-  return <RouteKeywordArticle data={routeKeywordArticles.airportQuangTri} />;
+  return <RouteKeywordArticle slug="xe-san-bay-da-nang-di-quang-tri" data={routeKeywordArticles.airportQuangTri} />;
 }
 
 export function ArticleTimXeGhepDaNangQuangTriContent() {
   return (
     <ArticleShell
-      title="Đang tìm xe ghép Đà Nẵng đi Quảng Trị?"
-      summary="Nếu đi 1-2 khách, ít hành lý và linh hoạt giờ, xe ghép là lựa chọn đáng hỏi. Đi nhóm nhỏ hoặc cần đúng giờ thì nên so thêm giá bao xe."
+      slug="tim-xe-ghep-da-nang-quang-tri"
+      title="Kinh nghiệm đi xe ghép Đà Nẵng - Quảng Trị"
+      summary="Đi 1-2 khách, ít hành lý và linh hoạt giờ thì xe ghép là lựa chọn tiết kiệm. Đi nhóm nhỏ hoặc cần đúng giờ thì nên so thêm giá bao xe."
     >
       <div className="article-callout">
         <p>
-          Nếu anh/chị đang tìm xe ghép Đà Nẵng - Quảng Trị, điều cần hỏi trước là còn chỗ không, đón ở đâu, mấy giờ và
-          hành lý có vừa xe không. Với nhóm từ 2 khách trở lên, cứ hỏi thêm giá bao xe 4-7 chỗ để so cùng lúc.
+          Trước khi đi xe ghép Đà Nẵng - Quảng Trị, nên hỏi rõ đón ở đâu, mấy giờ, giá đã chốt chưa và hành lý có vừa
+          xe không. Với nhóm từ 2 khách trở lên, cứ hỏi thêm giá bao xe 4-7 chỗ để so cùng lúc. Giá và cách đặt chỗ xem
+          tại trang <a href="/xe-ghep-da-nang-quang-tri">xe ghép Đà Nẵng - Quảng Trị từ 350k/khách</a>, chiều ngược
+          lại xem <a href="/xe-ghep-quang-tri-da-nang">xe ghép Quảng Trị đi Đà Nẵng</a>.
         </p>
       </div>
 
       <section className="article-answer-block" aria-label="Tóm tắt dịch vụ">
-        <h2>Xe ghép Đà Nẵng - Quảng Trị nên hiểu thế nào?</h2>
+        <h2>Xe ghép là gì?</h2>
         <p>
           Xe ghép Đà Nẵng - Quảng Trị thường được hiểu là đi chung xe nhỏ và trả tiền theo ghế. Cách này hợp với khách
           đi một mình, ít hành lý và linh hoạt giờ đón. Nếu đi theo nhóm, có nhiều vali, vừa xuống sân bay hoặc cần trả
@@ -644,7 +647,7 @@ export function ArticleTimXeGhepDaNangQuangTriContent() {
         </p>
       </section>
 
-      <h2>Tóm tắt nhanh</h2>
+      <h2>Đi ghép hay bao xe?</h2>
       <p>
         Khách tìm xe ghép thường muốn tiết kiệm, đỡ phải ra bến và được đón/trả gần nơi ở. Anh/chị chỉ cần gửi điểm
         đón, điểm trả, ngày giờ đi, số khách và số vali; Bảo Trang sẽ báo chuyến ghép đang có hoặc giá bao xe cho chặng
@@ -759,9 +762,9 @@ export function ArticleTimXeGhepDaNangQuangTriContent() {
 }
 
 export function ArticleXeDaNangDiLaVangContent() {
-  return <RouteKeywordArticle data={routeKeywordArticles.laVang} />;
+  return <RouteKeywordArticle slug="xe-da-nang-di-la-vang" data={routeKeywordArticles.laVang} />;
 }
 
 export function ArticleXeDaNangDiLaoBaoContent() {
-  return <RouteKeywordArticle data={routeKeywordArticles.laoBao} />;
+  return <RouteKeywordArticle slug="xe-da-nang-di-lao-bao" data={routeKeywordArticles.laoBao} />;
 }

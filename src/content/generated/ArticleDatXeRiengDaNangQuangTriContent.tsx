@@ -3,6 +3,7 @@ import { ArticleShell } from "./Shared";
 export function ArticleDatXeRiengDaNangQuangTriContent() {
   return (
     <ArticleShell
+      slug="dat-xe-rieng-da-nang-quang-tri"
       title="Đặt xe riêng Đà Nẵng ⇄ Quảng Trị"
       summary="Chặng Đà Nẵng ⇄ Quảng Trị nên hỏi xe riêng khi bạn cần đón đúng nơi, trả đúng địa chỉ và không muốn xoay theo lịch xe tuyến."
     >

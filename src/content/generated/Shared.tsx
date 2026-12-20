@@ -3,8 +3,7 @@ import Image from "next/image";
 import { PageShell } from "@/components/landing/PageShell";
 import { TripRequestForm } from "@/components/landing/TripRequestForm";
 import { campaignPages } from "@/content/campaign-pages";
-import { contentDates } from "@/content/dates";
-import { journeys } from "@/data/landing";
+import { datesForRoute } from "@/content/dates";
 import { site } from "@/lib/site";
 
 export const articleLinks = [
@@ -16,9 +15,9 @@ export const articleLinks = [
   },
   {
     href: "/bai-viet/tim-xe-ghep-da-nang-quang-tri",
-    title: "Đang tìm xe ghép Đà Nẵng ⇄ Quảng Trị?",
+    title: "Kinh nghiệm đi xe ghép Đà Nẵng ⇄ Quảng Trị",
     description:
-      "Khi nào nên đi ghép theo ghế, khi nào nên hỏi bao xe nếu đi nhóm hoặc cần trả đúng nhà.",
+      "Hỏi gì trước khi đặt, mang hành lý thế nào, khi nào nên chuyển sang bao xe nếu đi nhóm.",
   },
   {
     href: "/bai-viet/thue-xe-da-nang-di-hai-lang",
@@ -89,15 +88,17 @@ export const articleLinks = [
 ];
 
 export function ArticleShell({
+  slug,
   title,
   summary,
   children,
 }: {
+  slug: string;
   title: string;
   summary: string;
   children: ReactNode;
 }) {
-  const heroJourney = journeys[0];
+  const dates = datesForRoute(`/bai-viet/${slug}`);
 
   return (
     <PageShell>
@@ -112,8 +113,8 @@ export function ArticleShell({
             <h1>{title}</h1>
             <div className="article-meta" aria-label="Thông tin bài viết">
               <span>Bởi {site.operatorName}</span>
-              <span>Xuất bản {contentDates.publishedLabel}</span>
-              <span>Cập nhật {contentDates.modifiedLabel}</span>
+              <span>Xuất bản {dates.publishedLabel}</span>
+              <span>Cập nhật {dates.modifiedLabel}</span>
             </div>
             <p>{summary}</p>
           </div>
@@ -123,9 +124,11 @@ export function ArticleShell({
             <article className="article-panel">
               <div className="article-image">
                 <Image
-                  src={heroJourney.image}
-                  alt="Xe riêng Đà Nẵng - Quảng Trị"
+                  src="/assets/bao-trang/journey-da-nang.webp"
+                  alt={`Minh họa bài viết: ${title}`}
                   fill
+                  loading="eager"
+                  fetchPriority="high"
                   sizes="(max-width: 768px) 100vw, 760px"
                 />
               </div>

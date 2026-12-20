@@ -1,7 +1,10 @@
 {
   "hosting": {
     "public": "out",
-    "ignore": ["**/.*", "**/node_modules/**"],
+    "ignore": [
+      "**/.*",
+      "**/node_modules/**"
+    ],
     "cleanUrls": true,
     "trailingSlash": false,
     "redirects": [
@@ -12,11 +15,21 @@
       },
       {
         "source": "/kinh-nghiem-xe-ghep-da-nang-quang-tri.html",
-        "destination": "/bai-viet/kinh-nghiem-thue-xe-rieng-mien-trung",
+        "destination": "/bai-viet/tim-xe-ghep-da-nang-quang-tri",
+        "type": 301
+      },
+      {
+        "source": "/kinh-nghiem-xe-ghep-da-nang-quang-tri",
+        "destination": "/bai-viet/tim-xe-ghep-da-nang-quang-tri",
         "type": 301
       },
       {
         "source": "/so-sanh-xe-khach-va-xe-ghep.html",
+        "destination": "/bai-viet/so-sanh-xe-khach-va-xe-rieng",
+        "type": 301
+      },
+      {
+        "source": "/so-sanh-xe-khach-va-xe-ghep",
         "destination": "/bai-viet/so-sanh-xe-khach-va-xe-rieng",
         "type": 301
       },
@@ -37,12 +50,12 @@
       },
       {
         "source": "/bai-viet/kinh-nghiem-xe-ghep-da-nang-quang-tri",
-        "destination": "/bai-viet/kinh-nghiem-thue-xe-rieng-mien-trung",
+        "destination": "/bai-viet/tim-xe-ghep-da-nang-quang-tri",
         "type": 301
       },
       {
         "source": "/bai-viet/meo-dat-xe-ghep-tiet-kiem",
-        "destination": "/bai-viet/meo-dat-xe-hop-dong-tiet-kiem",
+        "destination": "/xe-ghep-da-nang-quang-tri",
         "type": 301
       },
       {
@@ -77,15 +90,30 @@
       },
       {
         "source": "**/*.html",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=60" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=60"
+          }
+        ]
       },
       {
         "source": "/robots.txt",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
       },
       {
         "source": "/sitemap*.xml",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
       }
     ]
   }

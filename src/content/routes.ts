@@ -5,7 +5,13 @@ import {
   type CampaignPage,
   type CampaignPageId,
 } from "@/content/campaign-pages";
-import { contentDates } from "@/content/dates";
+import { datesForRoute } from "@/content/dates";
+import {
+  defaultXeGhepPhoto,
+  xeGhepCopy,
+  xeGhepRoutePages,
+  type XeGhepRoutePage,
+} from "@/content/xe-ghep-routes";
 import { canonicalPath, site } from "@/lib/site";
 
 export const articleSlugs = [
@@ -26,13 +32,7 @@ export const articleSlugs = [
 
 export type ArticleSlug = (typeof articleSlugs)[number];
 export type RouteChangeFrequency =
-  | "always"
-  | "hourly"
-  | "daily"
-  | "weekly"
-  | "monthly"
-  | "yearly"
-  | "never";
+  "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
 export type JsonLdValue = Record<string, unknown> | unknown[];
 
 type MetadataInput = {
@@ -94,10 +94,14 @@ function buildMetadata({
   };
 }
 
+const organizationId = `${site.url}/#organization`;
+const businessId = `${site.url}/#business`;
+
 function serviceJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "TaxiService",
+    "@id": businessId,
     name: site.name,
     alternateName: site.operatorName,
     url: site.url,
@@ -105,9 +109,9 @@ function serviceJsonLd() {
     logo: `${site.url}/assets/bao-trang/logo-mark-192.png`,
     telephone: site.phoneE164,
     email: site.email,
-    priceRange: "Báo giá theo chuyến",
+    priceRange: "350.000đ - 2.300.000đ",
     description:
-      "Xe riêng / bao chuyến từ Đà Nẵng về Hải Lăng, Đông Hà, La Vang, Lao Bảo; đón sân bay, khách sạn, nhà riêng bằng xe 4 chỗ, xe điện 5 chỗ, 7 chỗ hoặc 16 chỗ khi đặt sớm.",
+      "Xe ghép từ 350.000đ/khách và xe riêng / bao chuyến từ Đà Nẵng về Hải Lăng, Đông Hà, La Vang, Lao Bảo; đón sân bay, khách sạn, nhà riêng bằng xe 4 chỗ, xe điện 5 chỗ, 7 chỗ hoặc 16 chỗ khi đặt sớm.",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Đà Nẵng",
@@ -141,6 +145,7 @@ function serviceJsonLd() {
     sameAs: [site.facebookUrl, site.zaloUrl],
     provider: {
       "@type": "Organization",
+      "@id": organizationId,
       name: site.operatorName,
       url: site.url,
       logo: `${site.url}/assets/bao-trang/logo-mark-192.png`,
@@ -150,6 +155,21 @@ function serviceJsonLd() {
       "@type": "OfferCatalog",
       name: "Xe Đà Nẵng - Quảng Trị",
       itemListElement: [
+        {
+          "@type": "Offer",
+          url: canonicalPath("/xe-ghep-da-nang-quang-tri"),
+          itemOffered: {
+            "@type": "Service",
+            name: "Xe ghép Đà Nẵng - Quảng Trị",
+          },
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            minPrice: 350000,
+            maxPrice: 600000,
+            priceCurrency: "VND",
+            unitText: "khách",
+          },
+        },
         {
           "@type": "Offer",
           itemOffered: {
@@ -212,6 +232,7 @@ function websiteJsonLd() {
     inLanguage: "vi-VN",
     publisher: {
       "@type": "Organization",
+      "@id": organizationId,
       name: site.operatorName,
       url: site.url,
       logo: `${site.url}/assets/bao-trang/logo-mark-192.png`,
@@ -223,6 +244,7 @@ function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": organizationId,
     name: site.operatorName,
     url: site.url,
     logo: `${site.url}/assets/bao-trang/logo-mark-192.png`,
@@ -325,6 +347,7 @@ function pageBreadcrumbJsonLd(title: string, route: string) {
 function articleJsonLd(title: string, route: string, description: string) {
   const provider = {
     "@type": "Organization",
+    "@id": organizationId,
     name: site.operatorName,
     url: site.url,
     logo: `${site.url}/assets/bao-trang/logo-mark-192.png`,
@@ -344,11 +367,12 @@ function articleJsonLd(title: string, route: string, description: string) {
     image: [`${site.url}/assets/bao-trang/hero-dragon-bridge-transfer.webp`],
     inLanguage: "vi-VN",
     isAccessibleForFree: true,
-    datePublished: contentDates.publishedAt,
-    dateModified: contentDates.modifiedAt,
+    datePublished: datesForRoute(route).publishedAt,
+    dateModified: datesForRoute(route).modifiedAt,
     author: provider,
     publisher: {
       "@type": "Organization",
+      "@id": organizationId,
       name: site.operatorName,
       url: site.url,
       logo: {
@@ -382,6 +406,7 @@ function articleJsonLd(title: string, route: string, description: string) {
 function campaignWebPageJsonLd(page: CampaignPage) {
   const provider = {
     "@type": "Organization",
+    "@id": organizationId,
     name: site.operatorName,
     url: site.url,
     logo: `${site.url}/assets/bao-trang/logo-mark-192.png`,
@@ -404,7 +429,10 @@ function campaignWebPageJsonLd(page: CampaignPage) {
     about: {
       "@type": "Service",
       name: page.headline,
-      serviceType: page.kicker,
+      serviceType:
+        page.id === "xeGhep" || page.id === "xeGhepQuangTriDaNang"
+          ? "Xe ghép (shared ride transfer)"
+          : page.kicker,
       provider,
       areaServed: [
         { "@type": "AdministrativeArea", name: "Đà Nẵng" },
@@ -412,6 +440,26 @@ function campaignWebPageJsonLd(page: CampaignPage) {
         { "@type": "AdministrativeArea", name: "Huế" },
         { "@type": "AdministrativeArea", name: "Quảng Bình" },
       ],
+      ...(page.id === "xeGhep" || page.id === "xeGhepQuangTriDaNang"
+        ? {
+            offers: {
+              "@type": "Offer",
+              url: canonicalPath(page.route),
+              priceCurrency: "VND",
+              priceSpecification: {
+                "@type": "UnitPriceSpecification",
+                minPrice: 350000,
+                maxPrice: 600000,
+                priceCurrency: "VND",
+                unitText: "khách",
+              },
+              description:
+                page.id === "xeGhep"
+                  ? "Xe ghép Đà Nẵng - Quảng Trị từ 350.000đ/khách, đón, trả tận nơi, giờ chạy theo lịch khách"
+                  : "Xe ghép Quảng Trị - Đà Nẵng từ 350.000đ/khách, đón tận nhà, trả tận nơi, giờ chạy theo lịch khách",
+            },
+          }
+        : {}),
     },
     primaryImageOfPage: {
       "@type": "ImageObject",
@@ -423,6 +471,7 @@ function campaignWebPageJsonLd(page: CampaignPage) {
 const campaignRoutePriority: Record<CampaignPageId, number> = {
   xeRieng: 0.9,
   xeGhep: 0.86,
+  xeGhepQuangTriDaNang: 0.85,
   pricing: 0.84,
   serviceArea: 0.82,
   fleet: 0.78,
@@ -456,6 +505,81 @@ const campaignContentRoutes = Object.fromEntries(
   }),
 ) as unknown as Record<CampaignPageId, ContentRoute>;
 
+export function xeGhepContentRoute(page: XeGhepRoutePage): ContentRoute {
+  const copy = xeGhepCopy(page);
+  const hub = page.direction === "di" ? campaignPages.xeGhep : campaignPages.xeGhepQuangTriDaNang;
+  const canonical = canonicalPath(page.path);
+  const priceVnd = page.destination.price * 1000;
+  const image = `${site.url}${(page.destination.photo ?? defaultXeGhepPhoto).src}`;
+
+  return {
+    id: page.pathSlug,
+    route: page.path,
+    canonical,
+    changeFrequency: "monthly",
+    priority: 0.8,
+    includeInSitemap: true,
+    metadata: buildMetadata({
+      title: copy.title,
+      description: copy.description,
+      canonical,
+      ogImage: image,
+    }),
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Trang chủ", item: site.url },
+          { "@type": "ListItem", position: 2, name: hub.navLabel, item: canonicalPath(hub.route) },
+          { "@type": "ListItem", position: 3, name: copy.heading, item: canonical },
+        ],
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: copy.heading,
+        description: copy.description,
+        url: canonical,
+        inLanguage: "vi-VN",
+        primaryImageOfPage: { "@type": "ImageObject", url: image },
+        about: {
+          "@type": "Service",
+          name: copy.heading,
+          serviceType: "Xe ghép (shared ride transfer)",
+          provider: {
+            "@type": "Organization",
+            "@id": organizationId,
+            name: site.operatorName,
+            url: site.url,
+            telephone: site.phoneE164,
+          },
+          areaServed: [
+            { "@type": "City", name: "Đà Nẵng" },
+            { "@type": "Place", name: page.destination.name },
+          ],
+          offers: {
+            "@type": "Offer",
+            url: canonical,
+            price: priceVnd,
+            priceCurrency: "VND",
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              price: priceVnd,
+              priceCurrency: "VND",
+              unitText: "khách",
+            },
+          },
+        },
+      },
+    ],
+  };
+}
+
+const xeGhepContentRoutes = Object.fromEntries(
+  xeGhepRoutePages.map((page) => [page.pathSlug, xeGhepContentRoute(page)]),
+) as Record<string, ContentRoute>;
+
 const articles = {
   "dat-xe-rieng-da-nang-quang-tri": {
     title: "Đặt xe riêng Đà Nẵng - Quảng Trị | Xe 4-7 chỗ",
@@ -486,9 +610,9 @@ const articles = {
     priority: 0.75,
   },
   "tim-xe-ghep-da-nang-quang-tri": {
-    title: "Tìm xe ghép Đà Nẵng - Quảng Trị? Gợi ý xe riêng",
+    title: "Kinh nghiệm đi xe ghép Đà Nẵng - Quảng Trị",
     description:
-      "Đang tìm xe ghép Đà Nẵng - Quảng Trị? Cách hỏi chỗ, so giá ghép theo ghế với bao xe 4-7 chỗ khi đi nhóm hoặc có nhiều hành lý.",
+      "Kinh nghiệm đi xe ghép Đà Nẵng - Quảng Trị: hỏi gì trước khi đặt, mang hành lý thế nào, khi nào nên chuyển sang bao xe 4-7 chỗ.",
     route: "/bai-viet/tim-xe-ghep-da-nang-quang-tri",
     priority: 0.72,
   },
@@ -588,12 +712,17 @@ export const contentRoutes = {
     priority: 1,
     includeInSitemap: true,
     metadata: buildMetadata({
-      title: "Bảo Trang Transport | Xe riêng 4-7 chỗ, đón trả tận nơi",
+      title: "Xe Đà Nẵng - Quảng Trị: xe ghép từ 350k, xe riêng | Bảo Trang",
       description:
-        "Đặt xe riêng Đà Nẵng - Quảng Trị: đón sân bay, khách sạn, nhà riêng về Hải Lăng, Đông Hà, La Vang, Lao Bảo. Báo giá theo chuyến.",
+        "Xe Đà Nẵng - Quảng Trị: xe ghép từ 350.000đ/khách hoặc xe riêng 4-7 chỗ. Đón sân bay, khách sạn, nhà riêng về Hải Lăng, Đông Hà, La Vang, Lao Bảo.",
       canonical: canonicalPath("/"),
     }),
-    jsonLd: [websiteJsonLd(), organizationJsonLd(), serviceJsonLd(), faqJsonLd()],
+    jsonLd: [
+      websiteJsonLd(),
+      organizationJsonLd(),
+      serviceJsonLd(),
+      faqJsonLd(),
+    ],
   },
   ...campaignContentRoutes,
   privacy: {
@@ -633,6 +762,7 @@ export const contentRoutes = {
         inLanguage: "vi-VN",
         publisher: {
           "@type": "Organization",
+          "@id": organizationId,
           name: site.operatorName,
           url: site.url,
         },
@@ -649,7 +779,8 @@ export const contentRoutes = {
     includeInSitemap: false,
     metadata: buildMetadata({
       title: `404 - Không tìm thấy trang | ${site.name}`,
-      description: "Trang bạn đang tìm kiếm không tồn tại hoặc đã được chuyển sang cấu trúc mới.",
+      description:
+        "Trang bạn đang tìm kiếm không tồn tại hoặc đã được chuyển sang cấu trúc mới.",
       canonical: canonicalPath("/404"),
       noIndex: true,
     }),
@@ -664,7 +795,8 @@ export const contentRoutes = {
     includeInSitemap: false,
     metadata: buildMetadata({
       title: `500 - Trang tạm gián đoạn | ${site.name}`,
-      description: "Trang đang tạm gián đoạn. Vui lòng liên hệ hotline hoặc Zalo để đặt xe.",
+      description:
+        "Trang đang tạm gián đoạn. Vui lòng liên hệ hotline hoặc Zalo để đặt xe.",
       canonical: canonicalPath("/500"),
       noIndex: true,
     }),
@@ -672,7 +804,7 @@ export const contentRoutes = {
   },
 } satisfies Record<string, ContentRoute>;
 
-export const sitemapRoutes = Object.values(contentRoutes).filter(
+export const sitemapRoutes = [...Object.values(contentRoutes), ...Object.values(xeGhepContentRoutes)].filter(
   (route) => route.includeInSitemap,
 );
 

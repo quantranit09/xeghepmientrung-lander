@@ -3,6 +3,7 @@ import { ArticleShell } from "./Shared";
 export function ArticleKinhNghiemThueXeRiengMienTrungContent() {
   return (
     <ArticleShell
+      slug="kinh-nghiem-thue-xe-rieng-mien-trung"
       title="Kinh nghiệm thuê xe riêng Đà Nẵng ⇄ Quảng Trị"
       summary="Một chuyến xe riêng rõ ràng cần có lịch trình, loại xe, thông tin khách đi cùng xe và điều kiện chi phí được xác nhận trước."
     >
